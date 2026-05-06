@@ -8,6 +8,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        .header-nav { display: flex; align-items: center; gap: 1.5rem; }
+        .nav-link {
+            color: var(--accent-strong);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.2s ease;
+            letter-spacing: 0.01em;
+        }
+        .nav-link:hover { opacity: 1; }
+    </style>
 </head>
 <body>
     <div class="background-overlay"></div>
@@ -15,6 +29,9 @@
     <main class="container">
         <header class="header">
             <div class="logo">SANKRAV<span class="name-glow">AI</span></div>
+            <nav class="header-nav">
+                <a href="resume.html" class="nav-link">Founder Profile</a>
+            </nav>
         </header>
 
         <section class="hero">

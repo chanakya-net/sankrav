@@ -354,6 +354,19 @@
                 left: -0.75rem;
             }
         }
+
+        .header-nav { display: flex; align-items: center; gap: 1.5rem; }
+        .nav-link {
+            color: var(--accent-strong);
+            font-family: var(--font-family);
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-decoration: none;
+            opacity: 0.85;
+            transition: opacity 0.2s ease;
+            letter-spacing: 0.01em;
+        }
+        .nav-link:hover { opacity: 1; }
     </style>
 </head>
 <body>
@@ -362,6 +375,9 @@
     <main class="container">
         <header class="header">
             <div class="logo">SANKRAV<span class="name-glow">AI</span></div>
+            <nav class="header-nav">
+                <a href="index.html" class="nav-link">Home</a>
+            </nav>
         </header>
 
         <!-- Hero / Profile Header Section -->
