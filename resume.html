@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chanakya Sankritayayana | Founder Profile</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        .resume-hero {
+            padding: 3rem 0 4rem;
+            border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+            margin-bottom: 4rem;
+        }
+
+        .profile-header {
+            margin-bottom: 2rem;
+        }
+
+        .profile-name {
+            font-family: var(--display-font);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .profile-title {
+            font-size: 1.3rem;
+            color: var(--accent-strong);
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .profile-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .contact-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .contact-item a {
+            color: var(--accent-strong);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #fff;
+        }
+
+        .resume-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-heading {
+            font-family: var(--display-font);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .section-heading .accent {
+            background: linear-gradient(135deg, #7dd3fc 0%, #0ea5e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .summary-text {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 900px;
+        }
+
+        .impact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .impact-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.4);
+            border-left: 3px solid var(--accent-strong);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .impact-item:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-left-color: #fff;
+        }
+
+        .impact-bullet {
+            color: var(--accent-strong);
+            font-weight: 700;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .impact-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        .experience-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .experience-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            background: rgba(30, 41, 59, 0.55);
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            gap: 1rem;
+        }
+
+        .exp-title {
+            font-family: var(--display-font);
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .exp-company {
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .exp-date {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .exp-location {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        .exp-bullets {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        .exp-bullet {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        .exp-bullet::before {
+            content: '▸';
+            position: absolute;
+            left: -1.25rem;
+            color: var(--accent-strong);
+            font-weight: 700;
+        }
+
+        .earlier-experience {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(56, 189, 248, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .category-title {
+            font-weight: 700;
+            color: var(--accent-strong);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .skill-tag {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .skill-tag:hover {
+            border-color: var(--accent-strong);
+            color: var(--accent-strong);
+            background: rgba(56, 189, 248, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .profile-name {
+                font-size: 1.8rem;
+            }
+
+            .profile-title {
+                font-size: 1.1rem;
+            }
+
+            .contact-row {
+                gap: 0.75rem;
+            }
+
+            .contact-item {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .section-heading {
+                font-size: 1.5rem;
+            }
+
+            .exp-header {
+                flex-direction: column;
+            }
+
+            .exp-date {
+                white-space: normal;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .experience-item {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .resume-hero {
+                padding: 2rem 0 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .profile-name {
+                font-size: 1.5rem;
+            }
+
+            .profile-title {
+                font-size: 1rem;
+            }
+
+            .contact-row {
+                flex-direction: column;
+            }
+
+            .contact-item {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .section-heading {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .resume-section {
+                margin-bottom: 2.5rem;
+            }
+
+            .impact-item {
+                padding: 0.75rem;
+                gap: 0.75rem;
+            }
+
+            .impact-text {
+                font-size: 0.9rem;
+            }
+
+            .experience-item {
+                padding: 1rem;
+            }
+
+            .exp-bullets {
+                gap: 0.5rem;
+                padding-left: 1rem;
+            }
+
+            .exp-bullet {
+                font-size: 0.9rem;
+            }
+
+            .exp-bullet::before {
+                left: -0.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-overlay"></div>
+    
+    <main class="container">
+        <header class="header">
+            <div class="logo">SANKRAV<span class="name-glow">AI</span></div>
+        </header>
+
+        <!-- Hero / Profile Header Section -->
+        <section class="resume-hero">
+            <div class="profile-header">
+                <h1 class="profile-name">Chanakya Sankritayayana</h1>
+                <div class="profile-title">Principal Software Engineer</div>
+                <div class="profile-subtitle">Distributed Systems • Cloud Platforms • Event-Driven Architecture</div>
+                <div class="contact-row">
+                    <div class="contact-item">📧 <a href="mailto:chanakya.net@gmail.com">chanakya.net@gmail.com</a></div>
+                    <div class="contact-item">📱 +91-9620880000</div>
+                    <div class="contact-item">📍 Bangalore</div>
+                    <div class="contact-item">🔗 <a href="https://linkedin.com" target="_blank">LinkedIn</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professional Summary Section -->
+        <section class="resume-section">
+            <h2 class="section-heading"><span class="accent">Professional Summary</span></h2>
+            <p class="summary-text">
+                Principal Software Engineer with 16+ years of experience designing and operating large-scale distributed systems and cloud-native platforms. Deep expertise in event-driven architecture, microservices, and platform engineering across enterprise SaaS, healthcare, and infrastructure domains. Proven track record architecting high-throughput event processing systems handling millions of daily events using C#, .NET, Kafka, Azure, and Kubernetes. Experienced in setting architecture direction, leading engineering teams, and driving measurable improvements in platform reliability, observability, and developer productivity.
+            </p>
+        </section>
+
+        <!-- Core Impact Section -->
+        <section class="resume-section">
+            <h2 class="section-heading"><span class="accent">Core Impact</span></h2>
+            <div class="impact-list">
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Architected distributed event processing platform handling 6M+ messages per day across multiple enterprise services on Azure Kubernetes Service.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Designed and shipped AI infrastructure (MCP server) adopted in production across 5+ product teams, enabling org-wide AI integration without per-team implementation overhead.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Drove direct incremental revenue by integrating AI capabilities into an enterprise workflow platform, enabling a new billable tier adopted by 10+ SMB and 2 enterprise customers within Q1 of launch.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Replaced fully manual commercial processes by building HubSpot CRM and Microsoft Store sales pipeline integration from scratch, automating renewal tracking and lead lifecycle management.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Improved platform observability through centralized logging, distributed tracing, and monitoring — reducing diagnostic toil and improving incident response times.</div>
+                </div>
+                <div class="impact-item">
+                    <div class="impact-bullet">•</div>
+                    <div class="impact-text">Established engineering standards for distributed systems, event-driven architecture, and CI/CD across multiple product teams.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="resume-section">
+            <h2 class="section-heading"><span class="accent">Experience</span></h2>
+            <div class="experience-list">
+                <!-- Role 1: Ivanti -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title"><span class="exp-company">Ivanti</span> — Principal Software Engineer</div>
+                            <div class="exp-location">Bangalore</div>
+                        </div>
+                        <div class="exp-date">06/2024 – Present</div>
+                    </div>
+                    <div class="exp-bullets">
+                        <div class="exp-bullet">Led architecture and engineering across three greenfield enterprise security and compliance platforms: Power Management, BitLocker Management, and Audit Log.</div>
+                        <div class="exp-bullet">Architected a distributed event store platform processing 3M+ events daily using Kafka, Azure Service Bus, MongoDB, and .NET.</div>
+                        <div class="exp-bullet">Designed and built a shared MCP (Model Context Protocol) server infrastructure in production use across 5+ engineering teams.</div>
+                        <div class="exp-bullet">Designed and built a Power Management platform controlling energy policies across 10K+ endpoints.</div>
+                        <div class="exp-bullet">Designed and implemented the BitLocker Management platform with public/private key cryptography architecture.</div>
+                        <div class="exp-bullet">Implemented cloud-native infrastructure using AKS, Terraform, and automated CI/CD pipelines.</div>
+                        <div class="exp-bullet">Defined architecture standards and conducted design reviews across multiple engineering teams.</div>
+                        <div class="exp-bullet">Led and mentored a team of 15 engineers.</div>
+                    </div>
+                </div>
+
+                <!-- Role 2: Decisions -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title"><span class="exp-company">Decisions</span> — Architect</div>
+                            <div class="exp-location">Bangalore</div>
+                        </div>
+                        <div class="exp-date">03/2021 – 06/2024</div>
+                    </div>
+                    <div class="exp-bullets">
+                        <div class="exp-bullet">Led architecture for an enterprise workflow automation and integration platform.</div>
+                        <div class="exp-bullet">Architected AI integration establishing a new billable tier adopted by 10+ SMB and 2 enterprise customers within Q1.</div>
+                        <div class="exp-bullet">Designed and built HubSpot CRM and Microsoft Store sales pipeline integration from scratch.</div>
+                        <div class="exp-bullet">Defined platform architecture including distributed services, API integrations, and identity management.</div>
+                        <div class="exp-bullet">Collaborated with product leadership to translate business requirements into scalable technical solutions.</div>
+                    </div>
+                </div>
+
+                <!-- Role 3: CAST -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title"><span class="exp-company">CAST</span> — Senior Software Engineer</div>
+                            <div class="exp-location">Bangalore</div>
+                        </div>
+                        <div class="exp-date">02/2018 – 07/2020</div>
+                    </div>
+                    <div class="exp-bullets">
+                        <div class="exp-bullet">Led development of core analysis modules within the Microsoft Tech Analyzer.</div>
+                        <div class="exp-bullet">Improved development velocity by decoupling the .NET analyzer lifecycle from core product releases.</div>
+                        <div class="exp-bullet">Implemented advanced structured logging and monitoring capabilities.</div>
+                    </div>
+                </div>
+
+                <!-- Role 4: GE Healthcare -->
+                <div class="experience-item">
+                    <div class="exp-header">
+                        <div>
+                            <div class="exp-title"><span class="exp-company">GE Healthcare</span> — Senior Software Engineer</div>
+                            <div class="exp-location">Bangalore</div>
+                        </div>
+                        <div class="exp-date">03/2015 – 02/2018</div>
+                    </div>
+                    <div class="exp-bullets">
+                        <div class="exp-bullet">Developed core modules supporting DICOM image migration and archival retrieval systems.</div>
+                        <div class="exp-bullet">Contributed to migration of legacy healthcare systems toward scalable cloud infrastructure.</div>
+                    </div>
+                </div>
+
+                <!-- Earlier Experience -->
+                <div class="earlier-experience">
+                    <strong>Earlier Experience:</strong> Technical Specialist — Philips Healthcare (2013–2015) • Senior Software Engineer — Ingersoll Rand (2011–2013) • Software Engineer — Accenture (2007–2010)
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section class="resume-section">
+            <h2 class="section-heading"><span class="accent">Technical Skills</span></h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="category-title">Languages & Frameworks</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">.NET 8</span>
+                        <span class="skill-tag">ASP.NET Core</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Cloud & Infrastructure</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Azure (AKS, Service Bus, Event Hub, Key Vault)</span>
+                        <span class="skill-tag">Terraform</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Kubernetes</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Distributed Systems</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Event-Driven Architecture</span>
+                        <span class="skill-tag">Microservices</span>
+                        <span class="skill-tag">High Availability</span>
+                        <span class="skill-tag">Scalability</span>
+                        <span class="skill-tag">Platform Engineering</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Observability</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Centralized Logging</span>
+                        <span class="skill-tag">Distributed Tracing</span>
+                        <span class="skill-tag">Monitoring</span>
+                        <span class="skill-tag">Alerting</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Messaging & Data</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Kafka</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">Azure Service Bus</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">DevOps & CI/CD</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Azure DevOps</span>
+                        <span class="skill-tag">CI/CD Pipelines</span>
+                        <span class="skill-tag">Infrastructure as Code</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Integration & APIs</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">OAuth2</span>
+                        <span class="skill-tag">SSO</span>
+                        <span class="skill-tag">API Gateway</span>
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">HubSpot CRM</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">AI Integration</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Enterprise AI feature integration</span>
+                        <span class="skill-tag">Usage-based billing architecture</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="category-title">Certifications</div>
+                    <div class="skills-tags">
+                        <span class="skill-tag">Microsoft Certified: C# Developer</span>
+                        <span class="skill-tag">Azure Solutions Architect Expert (AZ-305) — In Progress</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>&copy; 2026 Sankrav AI Solutions. All rights reserved.</p>
+        </footer>
+    </main>
+</body>
+</html>
