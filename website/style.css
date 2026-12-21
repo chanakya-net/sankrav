@@ -1,0 +1,109 @@
+:root {
+  --family: Manrope, Arial, sans-serif;
+  --ink: #0a2149;
+  --text: #31476b;
+  --accent: #184bce;
+  --dark: #081f4b;
+  --soft: #e9f1ff;
+  --weight: 700;
+  --radius: 6px;
+  --edge: 6vw;
+}
+.mast,
+.map {
+  background: #f6faff;
+}
+.bar {
+  border-bottom: 1px solid #c7d8f5;
+  justify-content: space-between;
+}
+.touch {
+  margin-left: 0;
+  background: var(--ink);
+}
+.bar,
+.cta,
+.selector,
+.textlink,
+main summary,
+.future strong {
+  font-weight: 700;
+}
+.map > .wrap {
+  display: grid;
+  grid-template-columns: 43% 57%;
+  align-items: center;
+  padding-block: 2.4vw 3vw;
+}
+.map h1 {
+  font-size: clamp(3rem, 5vw, 5.5rem);
+  line-height: 1.085;
+  letter-spacing: -0.056em;
+}
+.map p {
+  margin: 24px 0 34px;
+  max-width: 27em;
+  font-weight: 500;
+}
+.blueprint {
+  width: 106%;
+  margin-left: -1%;
+  mask-image: radial-gradient(ellipse 65% 61%, black 64%, transparent);
+}
+.blueprint text {
+  font: 700 20px var(--family);
+  letter-spacing: -0.5px;
+  fill: #0e3389;
+  paint-order: stroke;
+  stroke: #f6faff;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.lid {
+  transition: transform 0.21s ease;
+}
+.blueprint a:is(:hover, :focus-visible) .lid {
+  transform: translateY(-11px);
+}
+.blueprint a:is(:hover, :focus-visible) text {
+  fill: #1055fc;
+  text-decoration: underline;
+}
+@media (max-width: 1050px) {
+  .map > .wrap {
+    padding-block: 7vw;
+  }
+  .map h1 {
+    font-size: 5.15vw;
+  }
+  .blueprint text {
+    font-size: 24px;
+  }
+}
+@media (max-width: 800px) {
+  .bar .touch {
+    margin-left: auto;
+  }
+  .map > .wrap {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-block: 56px 16px;
+  }
+  .map h1 {
+    max-width: 13em;
+    font-size: clamp(2.6rem, 9.4vw, 3.9rem);
+  }
+  .map p {
+    max-width: 32em;
+    margin: 20px 0 24px;
+  }
+  .blueprint {
+    max-width: 560px;
+    justify-self: center;
+    margin: 0;
+    width: 111%;
+  }
+  .blueprint text {
+    font-size: 28px;
+  }
+}
