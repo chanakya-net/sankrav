@@ -17,6 +17,10 @@ export const products = [
         'Register each application with its own sign-in and sign-out addresses. Review changes before bringing a new application online.',
       ],
       [
+        'Server approval',
+        'Add the server that handles sign-in callbacks and account events. A second operator reviews its owner, addresses and certificate before an application can use it.',
+      ],
+      [
         'Account security',
         'Give users a central place to manage their account, set up multi-factor authentication and review signed-in devices.',
       ],
@@ -235,17 +239,17 @@ export const products = [
       [
         'Open the job card',
         'A car arrives with a brake noise. The adviser records the concern and adds inspection photos.',
-        'Job card #208',
+        'Job card #1042',
         'Inspection',
         'Vehicle',
-        'Hatchback',
+        'Maruti Swift',
         'Concern',
         'Brake noise',
       ],
       [
         'Get the estimate approved',
         'The mechanic recommends replacing the front pads. The customer approves the parts and labour before the shift ends.',
-        'Job card #208',
+        'Job card #1042',
         'Approved',
         'Parts',
         'Front brake pads',
@@ -255,7 +259,7 @@ export const products = [
       [
         'Hand the vehicle back',
         'The next shift sees the approved work and finishes the repair. The adviser records handover on the same job card.',
-        'Job card #208',
+        'Job card #1042',
         'Handed over',
         'Repair',
         'Complete',

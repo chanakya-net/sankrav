@@ -3,6 +3,27 @@ const { strict: assert } = require('node:assert')
 const browsers = require(process.env.PLAYWRIGHT || 'playwright')
 const base = process.env.BASE_URL || 'http://127.0.0.1:4175/'
 const products = ['identity', 'messages', 'retail', 'garage']
+async function checkShowcase(page, id) {
+  const count = { identity: 10, garage: 7, retail: 4 }[id]
+  if (!count) return
+  const destination = id === 'retail' ? '#contact' : 'https://' + id + '.sankrav.com/'
+  assert.equal(await page.locator('.actions .cta').getAttribute('href'), destination)
+  assert.equal(await page.locator('.chapter').count(), 4)
+  assert(await page.locator('.playback.stopped').isVisible(), 'Respect reduced motion')
+  await page.locator('.chapter').nth(1).click()
+  assert.equal(await page.locator('.scene[data-active]').getAttribute('data-scene'), '1')
+  await page.locator('.view').click()
+  const viewer = page.locator('dialog[open]')
+  for (let i = 1; i <= count; i++) {
+    assert.equal(await viewer.locator('small').innerText(), i + ' of ' + count)
+    assert(await viewer.locator('img:visible').evaluate((img) => img.naturalWidth > 0))
+    await viewer.locator('[data-step="1"]').click()
+  }
+  assert.equal(await viewer.locator('small').innerText(), '1 of ' + count)
+  await page.keyboard.press('Escape')
+  await viewer.waitFor({ state: 'hidden' })
+}
+
 async function check(engine) {
   const browser = await browsers[engine].launch()
   try {
@@ -43,6 +64,7 @@ async function check(engine) {
           await page.screenshot({ path: process.env.SCREENSHOTS + '/' + engine + width + '.png' })
       }
       if (id) {
+        await checkShowcase(page, id)
         if (id === 'connections') assert.match(await page.locator('.crumb').innerText(), /Coming soon/)
         else assert.match(await page.locator('main').innerText(), /on its own/)
         for (const n of [2, 3, 1]) {
@@ -75,7 +97,7 @@ async function check(engine) {
     console.log(
       engine,
       base,
-      'passed all six pages, five widths, four map links, menus, tours, and sales links',
+      'passed all six pages, five widths, four map links, three galleries, menus, tours, and sales links',
     )
   } finally {
     await browser.close()

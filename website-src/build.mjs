@@ -1,3 +1,4 @@
+import { showcases, showcase } from './showcase.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { products, connections } from './products.mjs'
@@ -135,6 +136,10 @@ function detail(p) {
     ? ''
     : `<img class="product-mark" alt="Sankrav ${p.name}" src="assets/${p.id}-logo.svg">`
   const crumb = `<div class="crumb"><a href="./#products">All products</a><span>/</span>${planned ? 'Coming soon' : p.category}</div>`
+  if (showcases[p.id]) {
+    return `<section class="lead product-lead ${p.id}"><div class="wrap">${crumb}${showcase(p, logo, link, arrow)}</div></section>
+      <section class="wrap features gap walkthrough"><div><h2>Inside Sankrav ${p.name}</h2>${demo(p)}</div><div>${content}</div></section>${upcoming()}`
+  }
   const title = `<h1>${p.title}</h1><p>${planned ? p.summary : p.intro}</p>${enquire(p)}`
   const start = `<section class="lead"><div class="wrap">${crumb}
   <div class="detailhead"><div>${logo}${title}</div>${demo(p)}</div>
@@ -164,7 +169,7 @@ function page(p) {
  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="assets/base.css"><link rel="stylesheet" href="style.css">
- <script src="assets/site.js" defer></script>
+ <script src="assets/site.js" defer></script>${showcases[p?.id] ? '<link rel="stylesheet" href="assets/showcase.css"><script src="assets/showcase.js" defer></script>' : ''}
  </head><body class="${p ? 'detail' : 'home'}">
  ${header()}
  <main id="main">${p ? detail(p) : home() + company()}</main>
